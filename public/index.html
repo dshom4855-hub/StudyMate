@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6254e8">
+  <meta name="description" content="StudyMate AI - Your personal AI study partner">
+  <title>StudyMate AI | Learn Smarter</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- AUTHENTICATION -->
+  <main id="authPage" class="auth-page">
+    <div class="auth-card">
+      <div class="brand-logo">🎓</div>
+      <h1>StudyMate <span>AI</span></h1>
+      <p class="subtitle">Your personal AI study partner</p>
+
+      <section id="loginBox">
+        <h2>Welcome Back!</h2>
+        <p>Login to continue learning.</p>
+
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" type="text" placeholder="Enter username" autocomplete="username">
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+
+        <button id="loginBtn" class="primary-btn">Login</button>
+        <p class="switch-text">New student? <a href="#" id="showRegister">Create Account</a></p>
+      </section>
+
+      <section id="registerBox" hidden>
+        <h2>Create Account</h2>
+        <p>Start your learning journey.</p>
+
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" placeholder="Your name">
+
+        <label for="newUsername">Username</label>
+        <input id="newUsername" type="text" placeholder="Choose username" autocomplete="username">
+
+        <label for="newPassword">Password</label>
+        <input id="newPassword" type="password" placeholder="Create password" autocomplete="new-password">
+
+        <label for="studentClass">Your Class</label>
+        <select id="studentClass">
+          <option value="">Select class</option>
+          <option value="6">Class 6</option>
+          <option value="7">Class 7</option>
+          <option value="8">Class 8</option>
+          <option value="9">Class 9</option>
+          <option value="10">Class 10</option>
+          <option value="11">Class 11</option>
+          <option value="12">Class 12</option>
+        </select>
+
+        <label for="medium">Study Medium</label>
+        <select id="medium">
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+        </select>
+
+        <button id="registerBtn" class="primary-btn">Create Account</button>
+        <p class="switch-text">Already registered? <a href="#" id="showLogin">Login</a></p>
+      </section>
+
+      <p id="authMessage" class="message" role="status"></p>
+    </div>
+  </main>
+
+  <!-- MAIN APPLICATION -->
+  <div id="appPage" class="app-page" hidden>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo small">🎓</span>
+        <div>
+          <h2>StudyMate AI</h2>
+          <small>Learn Smarter. Grow Faster.</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="notificationBtn" class="icon-btn" title="Enable notifications">🔔</button>
+        <button id="logoutBtn" class="secondary-btn">Logout</button>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="student-mini">
+          <div class="avatar">👨‍🎓</div>
+          <div>
+            <strong id="studentName">Student</strong>
+            <small id="studentClassLabel">Class</small>
+          </div>
+        </div>
+
+        <nav>
+          <button class="nav-btn active" data-section="dashboard">🏠 Dashboard</button>
+          <button class="nav-btn" data-section="homework">📚 Homework</button>
+          <button class="nav-btn" data-section="projects">📁 Projects</button>
+          <button class="nav-btn" data-section="planner">🗓️ Study Planner</button>
+          <button class="nav-btn" data-section="ai">🤖 AI Study Partner</button>
+          <button class="nav-btn" data-section="library">📖 NCERT Library</button>
+          <button class="nav-btn" data-section="progress">📊 My Progress</button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span>💡</span>
+          <p>Small steps every day lead to big results!</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboardSection" class="content-section active">
+          <div class="welcome-banner">
+            <div>
+              <p class="eyebrow">YOUR LEARNING SPACE</p>
+              <h1>Welcome, <span id="welcomeName">Student</span>! 👋</h1>
+              <p>Your personal learning journey starts here.</p>
+            </div>
+            <div class="banner-illustration">🚀</div>
+          </div>
+
+          <h2 class="section-heading">Your Overview</h2>
+          <div class="stats-grid">
+            <article class="stat-card purple">
+              <span>📚</span>
+              <p>Total Homework</p>
+              <h2 id="homeworkCount">0</h2>
+            </article>
+            <article class="stat-card blue">
+              <span>📁</span>
+              <p>Active Projects</p>
+              <h2 id="projectCount">0</h2>
+            </article>
+            <article class="stat-card orange">
+              <span>⏰</span>
+              <p>Upcoming Deadlines</p>
+              <h2 id="upcomingCount">0</h2>
+            </article>
+            <article class="stat-card green">
+              <span>✅</span>
+              <p>Completed Tasks</p>
+              <h2 id="completedCount">0</h2>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <h2>Upcoming Tasks</h2>
+                <span>📅</span>
+              </div>
+              <div id="upcomingList" class="task-list">
+                <p class="empty-state">Your upcoming tasks will appear here.</p>
+              </div>
+            </article>
+
+            <article class="panel ai-highlight">
+              <span class="big-emoji">🤖</span>
+              <h2>Meet Your AI Study Partner</h2>
+              <p>Ask doubts, understand difficult topics, create study plans and practise questions.</p>
+              <button class="primary-btn" data-go="ai">Start Learning</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- HOMEWORK -->
+        <section id="homeworkSection" class="content-section">
+          <div class="page-heading">
+            <h1>📚 Homework Manager</h1>
+            <p>Manage your daily homework and deadlines.</p>
+          </div>
+
+          <article class="panel">
+            <h2>Add Homework</h2>
+            <form id="homeworkForm" class="data-form">
+              <label for="homeworkTitle">Homework Title</label>
+              <input id="homeworkTitle" required placeholder="e.g. Chapter 3 exercises">
+
+              <label for="homeworkSubject">Subject</label>
+              <select id="homeworkSubject" required>
+                <option value="">Select subject</option>
+                <option>Mathematics</option>
+                <option>Science</option>
+                <option>English</option>
+                <option>Hindi</option>
+                <option>Social Science</option>
+                <option>Computer</option>
+                <option>Other</option>
+              </select>
+
+              <label for="homeworkDate">Due Date</label>
+              <input id="homeworkDate" type="date" required>
+
+              <label for="homeworkDescription">Description</label>
+              <textarea id="homeworkDescription" placeholder="Add details..."></textarea>
+
+              <button class="primary-btn" type="submit">+ Add Homework</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <h2>My Homework</h2>
+            <div id="homeworkList" class="task-list">
+              <p class="empty-state">No homework added yet.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projectsSection" class="content-section">
+          <div class="page-heading">
+            <h1>📁 Project Tracker</h1>
+            <p>Keep every school project organised.</p>
+          </div>
+
+          <article class="panel">
+            <h2>Add New Project</h2>
+            <form id="projectForm" class="data-form">
+              <label for="projectTitle">Project Name</label>
+              <input id="projectTitle" required placeholder="Enter project name">
+
+              <label for="projectSubject">Subject</label>
+              <select id="projectSubject" required>
+                <option value="">Select subject</option>
+                <option>Mathematics</option>
+                <option>Science</option>
+                <option>English</option>
+                <option>Hindi</option>
+                <option>Social Science</option>
+                <option>Computer</option>
+                <option>Other</option>
+              </select>
+
+              <label for="projectDate">Deadline</label>
+              <input id="projectDate" type="date" required>
+
+              <label for="projectDescription">Project Details</label>
+              <textarea id="projectDescription" placeholder="Describe your project..."></textarea>
+
+              <button class="primary-btn" type="submit">+ Add Project</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <h2>My Projects</h2>
+            <div id="projectList" class="task-list">
+              <p class="empty-state">No projects added yet.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- STUDY PLANNER -->
+        <section id="plannerSection" class="content-section">
+          <div class="page-heading">
+            <h1>🗓️ Smart Study Planner</h1>
+            <p>Create a study routine that works for you.</p>
+          </div>
+
+          <article class="panel">
+            <h2>Generate My Study Plan</h2>
+            <label for="studyHours">Available study hours per day</label>
+            <input id="studyHours" type="number" min="1" max="12" value="3">
+
+            <label for="studyGoals">What do you want to study?</label>
+            <textarea id="studyGoals" placeholder="e.g. Mathematics, Science, English..."></textarea>
+
+            <button id="generatePlan" class="primary-btn">✨ Generate Study Plan</button>
+            <div id="studyPlanResult" class="result-box"></div>
+          </article>
+        </section>
+
+        <!-- AI STUDY PARTNER -->
+        <section id="aiSection" class="content-section">
+          <div class="page-heading">
+            <h1>🤖 AI Study Partner</h1>
+            <p>Your personal teacher, doubt solver and practice partner.</p>
+          </div>
+
+          <div class="ai-features">
+            <div>📖 Explain difficult topics</div>
+            <div>✍️ Homework guidance</div>
+            <div>🧠 Quiz and practice</div>
+            <div>📝 Make revision notes</div>
+          </div>
+
+          <article class="panel chat-panel">
+            <div class="chat-header">
+              <span class="avatar">🤖</span>
+              <div>
+                <h2>StudyMate Assistant</h2>
+                <small>AI Learning Partner</small>
+              </div>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+              <div class="chat-bubble assistant">
+                Hello! 👋 I'm your StudyMate AI. Ask me any study-related question!
+              </div>
+            </div>
+
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" placeholder="Ask your study question..." required>
+              <button type="submit" class="primary-btn">Send ➤</button>
+            </form>
+            <p class="small-note">AI responses should be checked against your textbook and teacher's guidance.</p>
+          </article>
+        </section>
+
+        <!-- NCERT LIBRARY -->
+        <section id="librarySection" class="content-section">
+          <div class="page-heading">
+            <h1>📖 NCERT Learning Library</h1>
+            <p>Explore chapters, practise questions and revise concepts.</p>
+          </div>
+
+          <article class="panel">
+            <h2>Choose Your Chapter</h2>
+
+            <label for="libraryClass">Class</label>
+            <select id="libraryClass">
+              <option value="6">Class 6</option>
+              <option value="7">Class 7</option>
+              <option value="8">Class 8</option>
+              <option value="9">Class 9</option>
+              <option value="10">Class 10</option>
+              <option value="11">Class 11</option>
+              <option value="12">Class 12</option>
+            </select>
+
+            <label for="librarySubject">Subject</label>
+            <select id="librarySubject">
+              <option value="">Select subject</option>
+              <option>Mathematics</option>
+              <option>Science</option>
+              <option>English</option>
+              <option>Hindi</option>
+              <option>Social Science</option>
+            </select>
+
+            <button id="loadChapters" class="primary-btn">Find Chapters</button>
+
+            <div id="chapterList" class="chapter-list"></div>
+          </article>
+
+          <article id="chapterTools" class="panel" hidden>
+            <h2 id="selectedChapter">Chapter Learning Tools</h2>
+            <div class="tool-grid">
+              <button data-tool="revision">📌 Quick Revision</button>
+              <button data-tool="practice">📝 Practice Questions</button>
+              <button data-tool="flashcards">🃏 Flashcards</button>
+              <button data-tool="notes">📄 Create Notes</button>
+            </div>
+            <div id="chapterResult" class="result-box"></div>
+          </article>
+        </section>
+
+        <!-- PROGRESS -->
+        <section id="progressSection" class="content-section">
+          <div class="page-heading">
+            <h1>📊 My Learning Progress</h1>
+            <p>Track your learning journey and achievements.</p>
+          </div>
+
+          <article class="panel">
+            <h2>My Progress Overview</h2>
+            <div id="progressContent">
+              <p class="empty-state">Complete your tasks to see your progress.</p>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
